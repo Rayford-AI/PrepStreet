@@ -21,11 +21,10 @@ INK2 = RGBColor(0x52, 0x51, 0x4E)
 FIGURES_BEFORE = {
     "### 3.2": ("fig2_study_area.png", "Figure 2. Study area. (a) Horseshoe Beach, Florida, with all 2,556 street-view sampling points colored by the canonical human damage-perception label. (b) Hurricane Milton (AL142024) best track; the star marks the study area."),
     "### 4.2": ("fig1_framework.png", "Figure 1. The preparedness-oriented framework. At inference the pipeline uses only pre-event inputs (left); observed post-disaster imagery, severity labels, and descriptions supervise training only (dashed) and never enter inference."),
-    "### 5.2b": ("fig8_granularity.png", "Figure 8. Granularity decides everything. Severity macro-F1 (5-fold grouped CV, mean +/- fold std) for the three pre-event information streams. The identical AlphaEarth embedding model is subsumed by the street view at 320 m yet leads every ground-level input at 10 m; forecast products sit at chance."),
     "### 5.3": ("fig7_importance_semantics.png", "Figure 7. Model explanation (RQ2). (a) Permutation importance by feature family: image features lead, with AlphaEarth-10m the largest non-image family. (b) Per-category anticipatability of damage semantics (human-text reference; dashed line = chance)."),
     "### 5.4": ("fig5_segment_maps.png", "Figure 5. Street-segment decision utility (RQ3a). Observed mean severity (left), out-of-fold model prediction (center; Spearman ρ = 0.77), and the naive low-elevation ranking (right; ρ = −0.16, shown inverted so darker = claimed higher risk) over the 40 evaluable segments."),
     "### 5.5": ("fig3_qualitative.png", "Figure 3. Qualitative results for five held-out streets spanning the severity range (columns). Rows: pre-disaster input; observed post-disaster truth; unconditioned generation; ground-truth-severity-conditioned generation; predicted-severity (deployable) generation. All generated rows use only pre-event inputs."),
-    "### 5.5b": ("fig4_error_ladder.png", "Figure 4. The five-rung generation error ladder. Severity consistency rises from 0.313 (unconditioned) to 0.368 with weak-predictor prompts, 0.396 with the AlphaEarth-predictor prompts (transfer resumes point-for-point), and 0.483 with ground-truth prompts, against a 0.646 real-image probe ceiling; each gap is attributable to a specific component."),
+    "### 5.5b": ("fig4_error_ladder.png", "Figure 4. The five-rung generation error ladder. Severity consistency rises from 0.313 (unconditioned) to 0.366 with street-view-predictor prompts, 0.396 with the AlphaEarth-predictor prompts (point-for-point transfer), and 0.483 with ground-truth prompts, against a 0.646 real-image probe ceiling; each gap is attributable to a specific component."),
     "## 6.": ("fig6_controllability.png", "Figure 6. Scenario controllability (RQ3c). Top: the same street generated under four hypothetical prompts. Bottom: probe-read severity distribution of 99 stratified test streets per prompt; the trained severity tokens span nearly the full range, and unseen Category-1/5 wordings respond monotonically."),
 }
 
@@ -122,9 +121,6 @@ def main() -> int:
                         add_figure(doc, *FIGURES_BEFORE["### 5.5"])
                         add_figure(doc, *FIGURES_BEFORE["### 5.5b"])
                         fig4_pending = True
-                elif line.startswith("### 5.3"):
-                    add_figure(doc, *FIGURES_BEFORE["### 5.2b"])
-                    add_figure(doc, *FIGURES_BEFORE["### 5.3"])
                 else:
                     add_figure(doc, filename, caption)
                 break
