@@ -1,5 +1,7 @@
 # PrepStreet
 
+> 📦 **Datasets:** [disaster-crossview-datasets](https://github.com/Rayford-AI/disaster-crossview-datasets) — the shared cross-view disaster data backbone for the Rayford-AI org.
+
 PrepStreet is a research repository for preparedness-oriented street-view disaster analysis. The current image dataset is the bi-temporal Horseshoe Beach hurricane street-view collection. The repository also manages official NHC hurricane forecast and track products for Hurricane Milton (`AL142024`) as hazard context.
 
 The long-term goal is to support models that can use pre-disaster ground-level visual evidence and pre-event hurricane forecast information to predict or generate plausible post-disaster damage scenarios before a future event occurs.
