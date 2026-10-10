@@ -20,3 +20,4 @@
 ## Changes
 
 - **2026-10-10:** Fig. 2 replaced with the hand-drawn framework, which drops the per-event stage table, so the caption now states that Stage B is evaluated on Milton only.
+- **2026-10-10:** Manuscript v7 (`paper/manuscript_v7.md`, branch `manuscript-v7`) rewritten from manuscript v6 to follow this storyline: two RQs, Milton + Ian only (Eaton removed), Stage A/B/C results order, about 7,000 words from abstract through conclusion.
