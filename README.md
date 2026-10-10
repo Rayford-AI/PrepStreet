@@ -169,6 +169,8 @@ PrepStreet/
 
 ## Research Direction
 
+**Canonical storyline (2026-10-10):** the AAG 2027 SAM extended abstract in [paper/sam2027](paper/sam2027/README.md) — two hurricanes (Milton, Ian) and a predict–generate–integrate framework. Later writing follows its framing and numbers.
+
 The project is organized around three tasks:
 
 1. Damage severity prediction from pre-disaster imagery and hazard/spatial features.
