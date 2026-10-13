@@ -23,6 +23,8 @@
 
 ## Changes
 
+- **2026-10-13 (submission copy):** `*_final.docx/.pdf` replaced by the version sent to SAM: author's latest edits ("attempted to merge them"; "Mild, Moderate, and Severe") and revised Fig. 2, plus template conformance fixes with no text change: Times New Roman for runs pasted in Cardo/Gungsuh/Arial (abstract, Sections 2.1 and 3.3, one reference), 0.25-in first-line indent on non-first paragraphs, references in the template style (Surname Initials, Year, Title. *Journal*, vol(issue):pages).
+
 - **2026-10-13 (Fig. 2 update):** `fig2_framework.png` replaced by the author's revised framework figure; copied to `../figures/manuscript_v7/` and manuscript v7.2 rebuilt with it.
 
 - **2026-10-13 (manuscript v7.2):** full manuscript realigned to this final abstract (`paper/manuscript_v7.2.md` → `paper/reports/2026-10-13_manuscript_v7.2.docx/.pdf`, 21 pp): new title, Lei's introduction narrative (three tasks + RQ1/RQ2; spatial-dependence/MAUP paragraph dropped from the introduction), unit definitions (nearest OSM segment / 0.005° block, ≥ 5 samples), author's Fig. 2, two-hurricane Fig. 6, oracle-bounded-by-label-noise explanation, Lei's conclusion, Zhang et al. (2026) replaces the Xue et al. (2024) preprint.
