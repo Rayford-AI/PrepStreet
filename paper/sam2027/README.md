@@ -23,6 +23,8 @@
 
 ## Changes
 
+- **2026-10-13 (Fig. 2 update):** `fig2_framework.png` replaced by the author's revised framework figure; copied to `../figures/manuscript_v7/` and manuscript v7.2 rebuilt with it.
+
 - **2026-10-13 (manuscript v7.2):** full manuscript realigned to this final abstract (`paper/manuscript_v7.2.md` → `paper/reports/2026-10-13_manuscript_v7.2.docx/.pdf`, 21 pp): new title, Lei's introduction narrative (three tasks + RQ1/RQ2; spatial-dependence/MAUP paragraph dropped from the introduction), unit definitions (nearest OSM segment / 0.005° block, ≥ 5 samples), author's Fig. 2, two-hurricane Fig. 6, oracle-bounded-by-label-noise explanation, Lei's conclusion, Zhang et al. (2026) replaces the Xue et al. (2024) preprint.
 
 - **2026-10-13 (final):** Fig. 2 replaced by the author's redraw of the v3 script figure (same boxes and labels: four input groups, A Predict with random forest / leakage-audited CV / severity probabilities / oracle benchmark, B Generate with InstructPix2Pix, C Integrate with expected severity and the FEMA benchmark; icons added, case-study band dropped). Text unchanged from v3. Saved as `*_final.docx/.pdf`.
