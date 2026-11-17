@@ -1,6 +1,6 @@
 # Paper figures
 
-> **2026-10-10:** the canonical storyline is now the SAM 2027 extended abstract in [`../sam2027/`](../sam2027/README.md). Its Fig. 2 is the author's hand-drawn framework (`../sam2027/fig2_framework.png`), which supersedes `sam2027_v2/fig2_framework`.
+> **2026-10-10:** the canonical storyline is now the 2027 extended abstract in [`../abstract2027/`](../abstract2027/README.md). Its Fig. 2 is the author's hand-drawn framework (`../abstract2027/fig2_framework.png`), which supersedes `abstract2027_v2/fig2_framework`.
 
 Current (manuscript v5, figures v6, 2026-10-03), produced by `scripts/make_paper_figures_v6.py`:
 
@@ -20,14 +20,14 @@ Current (manuscript v5, figures v6, 2026-10-03), produced by `scripts/make_paper
 
 ## Manuscript v7 (`manuscript_v7/`, 2026-10-10; updated 2026-10-13 for v7.2)
 
-**2026-10-13 (v7.2):** `fig2_framework.png` replaced by the author's final icon-style framework from `../sam2027/fig2_framework.png`; `fig6_unit_maps.png` (copy of `sam2027_v3/fig6_unit_maps.png`, Milton segments + Ian blocks vs FEMA) replaces `fig6_segment_maps.png` as Fig. 6. Source: `paper/manuscript_v7.2.md`; build: `python scripts/build_manuscript_docx_v6.py paper/manuscript_v7.2.md paper/reports/2026-10-13_manuscript_v7.2.docx paper/figures/manuscript_v7`.
+**2026-10-13 (v7.2):** `fig2_framework.png` replaced by the author's final icon-style framework from `../abstract2027/fig2_framework.png`; `fig6_unit_maps.png` (copy of `abstract2027_v3/fig6_unit_maps.png`, Milton segments + Ian blocks vs FEMA) replaces `fig6_segment_maps.png` as Fig. 6. Source: `paper/manuscript_v7.2.md`; build: `python scripts/build_manuscript_docx_v6.py paper/manuscript_v7.2.md paper/reports/2026-10-13_manuscript_v7.2.docx paper/figures/manuscript_v7`.
 
 
-Manuscript v7 (`paper/manuscript_v7.md`) follows the SAM 2027 abstract storyline, so it reuses the abstract figures one-to-one: `fig1, fig3–fig7` are copies of `sam2027_v2/`, and `fig2_framework.png` is the author's hand-drawn framework from `../sam2027/`. Build: `python scripts/build_manuscript_docx_v6.py paper/manuscript_v7.md paper/reports/2026-10-10_manuscript_v7.docx paper/figures/manuscript_v7`.
+Manuscript v7 (`paper/manuscript_v7.md`) follows the 2027 abstract storyline, so it reuses the abstract figures one-to-one: `fig1, fig3–fig7` are copies of `abstract2027_v2/`, and `fig2_framework.png` is the author's hand-drawn framework from `../abstract2027/`. Build: `python scripts/build_manuscript_docx_v6.py paper/manuscript_v7.md paper/reports/2026-10-10_manuscript_v7.docx paper/figures/manuscript_v7`.
 
-## AAG 2027 SAM extended abstract (`sam2027/`, 2026-10-06)
+## 2027 extended abstract (`abstract2027/`, 2026-10-06)
 
-Produced by `scripts/make_figures_sam2027.py` (run from the repo root). These figures follow a stricter style than v6: all text is pure black, with no footnotes, sample-size labels, or colored text, and only three color roles: a warm ramp for damage severity, deep blue (#1f5f99) for our model, and neutral gray (#8f8f8f) for reference products (FEMA flood zones, heuristics). Each figure is drawn at its printed width (6.5 in), so font sizes (8–9 pt, Arial) are true on paper.
+Produced by `scripts/make_figures_abstract2027.py` (run from the repo root). These figures follow a stricter style than v6: all text is pure black, with no footnotes, sample-size labels, or colored text, and only three color roles: a warm ramp for damage severity, deep blue (#1f5f99) for our model, and neutral gray (#8f8f8f) for reference products (FEMA flood zones, heuristics). Each figure is drawn at its printed width (6.5 in), so font sizes (8–9 pt, Arial) are true on paper.
 
 | File | Abstract figure | Source in the manuscript |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Fig. 5 drops the "+ FEMA zone as feature" rows shown in the manuscript version; 
 
 ## Manuscript v6 figures (`v7/`, 2026-10-06)
 
-Produced by `scripts/make_paper_figures_v7.py` (run from the repo root); the methodology figure comes from `scripts/make_method_figure.py`. Same style rules as `sam2027/`. Figures 1, 3, 4 and 6 are identical to the abstract versions; the others are manuscript-specific.
+Produced by `scripts/make_paper_figures_v7.py` (run from the repo root); the methodology figure comes from `scripts/make_method_figure.py`. Same style rules as `abstract2027/`. Figures 1, 3, 4 and 6 are identical to the abstract versions; the others are manuscript-specific.
 
 | File | Manuscript figure |
 | --- | --- |

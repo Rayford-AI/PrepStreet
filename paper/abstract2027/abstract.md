@@ -1,4 +1,4 @@
-<!-- Plain-text extraction of 2026-10-13_SAM2027_extended_abstract_final.docx (the version submitted to SAM). The .docx is the source of truth; tables and Equation 1 are omitted. -->
+<!-- Plain-text extraction of 2026-10-13_extended_abstract_final.docx (final version). The .docx is the source of truth; tables and Equation 1 are omitted. -->
 
 # Seeing Hurricane Damage Before It Happens: Multimodal GeoAI for Street-Level Prediction and Visualization
 

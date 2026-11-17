@@ -5,17 +5,16 @@
 **Seeing Hurricane Damage Before It Happens**<br>
 *Multimodal GeoAI for street-level prediction and visualization*
 
-[![Abstract](https://img.shields.io/badge/abstract-AAG%202027%20SAM-2c6fb7)](paper/sam2027/2026-10-13_SAM2027_extended_abstract_final.pdf)
+[![Abstract](https://img.shields.io/badge/extended%20abstract-2026--10--13-2c6fb7)](paper/abstract2027/2026-10-13_extended_abstract_final.pdf)
 [![Manuscript](https://img.shields.io/badge/manuscript-1st%20draft%20%C2%B7%202026--10--16-b31b1b)](paper/reports/2026-10-16_manuscript_1st_draft.pdf)
 [![Demo](https://img.shields.io/badge/demo-project%20page-500000)](https://rayford295.github.io/PrepStreet/)
 [![Results](https://img.shields.io/badge/results-run%20log-168a58)](docs/results/README.md)
 
-<img src="paper/sam2027/fig2_framework.png" alt="PrepStreet framework: multimodal pre-event inputs, A Predict, B Generate, C Integrate" width="820">
+<img src="paper/abstract2027/fig2_framework.png" alt="PrepStreet framework: multimodal pre-event inputs, A Predict, B Generate, C Integrate" width="820">
 
 </div>
 
-> Extended abstract submitted to the AAG 2027 Spatial Analysis and Modeling
-> Specialty Group (John Odland award). Full manuscript: first complete draft
+> Extended abstract (2026-10-13). Full manuscript: first complete draft
 > (2026-10-16), Yifan Yang, Lei Zou, Heng Cai, and Andrew Klein,
 > Department of Geography, Texas A&M University.
 
@@ -77,7 +76,7 @@ cross-validation).
 
 <table>
   <tr>
-    <td width="50%"><img src="paper/figures/sam2027_v3/fig6_unit_maps.png" alt="Observed, model, and FEMA maps for Milton and Ian"></td>
+    <td width="50%"><img src="paper/figures/abstract2027_v3/fig6_unit_maps.png" alt="Observed, model, and FEMA maps for Milton and Ian"></td>
     <td width="50%"><img src="paper/figures/manuscript_v7/fig3_importance.png" alt="Source importance and damage-type anticipatability"></td>
   </tr>
   <tr>
@@ -107,7 +106,7 @@ prepstreet alphaearth-prepare --locations-csv data/reference/bi_temporal_hurrica
     --out data/reference/spatial_context/sample_alphaearth_embeddings.csv
 prepstreet run-experiments-v2 --help                                 # Stage A, all feature sets, grouped CV, oracle
 python scripts/fema_benchmark/fema_milton.py && python scripts/fema_benchmark/fema_ian.py   # Stage C benchmark
-python scripts/make_fig6_sam2027_v3.py                               # figures
+python scripts/make_fig6_abstract2027_v3.py                               # figures
 ```
 
 Tracked reference data (labels, NHC products, context, embeddings, FEMA
@@ -118,7 +117,7 @@ tables) live under `data/reference/`; raw imagery does not. See
 src/prepstreet/       package: inventory, NHC / AlphaEarth / context features, experiments, generation
 scripts/              figures, FEMA benchmark, Ian replication, manuscript builders
 data/reference/       tracked non-image data
-paper/                SAM 2027 abstract (canonical storyline), manuscript sources, built reports
+paper/                2027 abstract (canonical storyline), manuscript sources, built reports
 docs/                 design notes, research logs, results/
 ```
 

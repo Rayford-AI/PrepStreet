@@ -1,20 +1,20 @@
-"""Figure set v2 for the AAG 2027 SAM extended abstract (2026-10-08 revision).
+"""Figure set v2 for the 2027 extended abstract (2026-10-08 revision).
 
 Narrative: two hurricanes (Milton 2024, Ian 2022); Stage A predict -> Stage B generate ->
 Stage C integrate and deliver. The Eaton Fire case is dropped. Reuses the style and the
-unchanged figures of make_figures_sam2027.py; only the figures that changed are redrawn here.
+unchanged figures of make_figures_abstract2027.py; only the figures that changed are redrawn here.
 
 Run from the repository root:
-    python scripts/make_figures_sam2027_v2.py            # all figures
-    python scripts/make_figures_sam2027_v2.py fig1 fig2  # selected figures
-Outputs go to paper/figures/sam2027_v2/ (numbered in the order of the revised abstract).
+    python scripts/make_figures_abstract2027_v2.py            # all figures
+    python scripts/make_figures_abstract2027_v2.py fig1 fig2  # selected figures
+Outputs go to paper/figures/abstract2027_v2/ (numbered in the order of the revised abstract).
 """
 import os, sys, shutil
 sys.path.insert(0, os.path.dirname(__file__))
-import make_figures_sam2027 as v1
-from make_figures_sam2027 import *  # noqa: F401,F403  (style, data, helpers)
+import make_figures_abstract2027 as v1
+from make_figures_abstract2027 import *  # noqa: F401,F403  (style, data, helpers)
 
-OUT2 = "paper/figures/sam2027_v2"; os.makedirs(OUT2, exist_ok=True)
+OUT2 = "paper/figures/abstract2027_v2"; os.makedirs(OUT2, exist_ok=True)
 v1.OUT = OUT2  # v1 drawing functions save into the v2 folder
 
 def save2(fig, name):

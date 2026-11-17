@@ -1,4 +1,4 @@
-"""Clean figure set for the AAG 2027 SAM (John Odland) extended abstract.
+"""Clean figure set for the 2027 extended abstract.
 
 Style rules: all text pure black; no footnotes, sample-size labels, or colored text;
 three color roles only -- damage severity = one warm ramp, our model = deep blue,
@@ -6,9 +6,9 @@ reference products (FEMA flood zones, heuristics) = neutral gray. Figures are dr
 their printed width (6.5 in) so font sizes are true on paper.
 
 Run from the repository root:
-    python scripts/make_figures_sam2027.py            # all figures
-    python scripts/make_figures_sam2027.py fig5 fig7  # selected figures
-Outputs go to paper/figures/sam2027/.
+    python scripts/make_figures_abstract2027.py            # all figures
+    python scripts/make_figures_abstract2027.py fig5 fig7  # selected figures
+Outputs go to paper/figures/abstract2027/.
 """
 import os, numpy as np, pandas as pd, geopandas as gpd, matplotlib
 matplotlib.use("Agg")
@@ -20,7 +20,7 @@ from shapely.geometry import MultiPoint
 from scipy.stats import spearmanr
 from PIL import Image
 
-R = "data/reference"; FB = f"{R}/fema_benchmark"; OUT = "paper/figures/sam2027"; os.makedirs(OUT, exist_ok=True)
+R = "data/reference"; FB = f"{R}/fema_benchmark"; OUT = "paper/figures/abstract2027"; os.makedirs(OUT, exist_ok=True)
 GRID_SRC = "paper/figures/docx_media/image5.png"   # original qualitative generation grid (Word draft)
 
 K = "#000000"                      # every piece of text

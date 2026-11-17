@@ -1,11 +1,11 @@
-# AAG 2027 SAM extended abstract (John Odland award)
+# 2027 extended abstract
 
 **This abstract is the canonical storyline for PrepStreet.** Later writing (full paper, slides, talks) should follow its framing, numbers, and terminology unless a deliberate change is recorded here.
 
 | File | Content |
 | --- | --- |
-| `2026-10-13_SAM2027_extended_abstract_final.docx` | **Final version, submitted to SAM on 2026-10-13** (Word, 8 pages, SAM 2027 template) |
-| `2026-10-13_SAM2027_extended_abstract_final.pdf` | PDF of the submitted version |
+| `2026-10-13_extended_abstract_final.docx` | **Final version, 2026-10-13** (Word, 8 pages) |
+| `2026-10-13_extended_abstract_final.pdf` | PDF of the submitted version |
 | `abstract.md` | Plain-text extraction of the final version (tables and Equation 1 omitted) |
 | `fig2_framework.png` | Fig. 2, the predict–generate–integrate framework (author's drawing) |
 
