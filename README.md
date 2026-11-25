@@ -1,180 +1,141 @@
+<div align="center">
+
 # PrepStreet
 
 > 📦 **Datasets:** [disaster-crossview-datasets](https://github.com/Rayford-AI/disaster-crossview-datasets) — the shared cross-view disaster data backbone for the Rayford-AI org.
 
-PrepStreet is a research repository for preparedness-oriented street-view disaster analysis. The current image dataset is the bi-temporal Horseshoe Beach hurricane street-view collection. The repository also manages official NHC hurricane forecast and track products for Hurricane Milton (`AL142024`) as hazard context.
+**Seeing Hurricane Damage Before It Happens**<br>
+*Multimodal GeoAI for street-level prediction and visualization*
 
-The long-term goal is to support models that can use pre-disaster ground-level visual evidence and pre-event hurricane forecast information to predict or generate plausible post-disaster damage scenarios before a future event occurs.
+[![Abstract](https://img.shields.io/badge/extended%20abstract-2026--10--13-2c6fb7)](paper/abstract2027/2026-10-13_extended_abstract_final.pdf)
+[![Manuscript](https://img.shields.io/badge/manuscript-1st%20draft%20%C2%B7%202026--10--16-b31b1b)](paper/reports/2026-10-16_manuscript_1st_draft.pdf)
+[![Demo](https://img.shields.io/badge/demo-project%20page-500000)](https://rayford295.github.io/PrepStreet/)
+[![Results](https://img.shields.io/badge/results-run%20log-168a58)](docs/results/README.md)
 
-## Current Dataset Snapshot
+<img src="paper/abstract2027/fig2_framework.png" alt="PrepStreet framework: multimodal pre-event inputs, A Predict, B Generate, C Integrate" width="820">
 
-Local dataset path:
+</div>
+
+> Extended abstract (2026-10-13). Full manuscript: first complete draft
+> (2026-10-16), Yifan Yang, Lei Zou, Heng Cai, and Andrew Klein,
+> Department of Geography, Texas A&M University.
+
+Street-view damage assessment is retrospective: it needs the post-disaster
+photo. PrepStreet asks how much of that damage is already legible **before
+landfall**. From pre-disaster street views, 10-m AlphaEarth embeddings,
+National Hurricane Center forecasts, and geospatial context, a three-stage
+framework **(A) predicts** street-level severity, **(B) generates** a
+severity-conditioned post-storm image of the same street, and **(C)
+integrates** both into risk maps and inspection rankings, benchmarked against
+FEMA flood zones.
+
+## Research questions
+
+1. **To what extent can street-level hurricane damage be predicted from
+   information available before landfall?**
+2. **What complementary information do the pre-event sources provide** across
+   viewpoints, damage types, and spatial extents, and does it hold across
+   hurricanes?
+
+Developed on Hurricane Milton (Horseshoe Beach, FL; 2,556 co-located pre/post
+panoramas, 40 street segments) and replicated on Hurricane Ian (Lee County,
+FL; 4,078 Mapillary samples, 166 spatial blocks). All validation is
+leakage-audited and grouped by segment or block.
+
+## Findings
+
+- **Pre-event information recovers 93% of a post-disaster image model's
+  macro-F1** on Milton (0.599 vs 0.646) and 86–93% on Ian. The AlphaEarth
+  embedding is the strongest single source; the overhead and street views are
+  complementary (embedding for fallen trees and structural damage, street view
+  for power lines).
+- **Learned rankings beat flood maps at the street scale.** Segment ranking
+  reaches Spearman ρ = 0.79 on Milton while FEMA zones rank damage in
+  reverse (ρ = −0.27); on Ian, blocks rank at ρ = 0.83 against 0.47 for
+  flood zones. Adding FEMA zones as features changes macro-F1 by < 0.01.
+- **Flood maps behave like forecasts**: a scale-dependent global condition,
+  uninformative or inverted within one town (Horseshoe Beach is 99.8% inside
+  the SFHA and the VE zone was *less* damaged than AE), weakly positive across
+  a county.
+- **Generated scenarios keep the depicted street** (LPIPS 0.37–0.39, SSIM
+  0.46–0.47) and grow more faithful to observed damage as the severity
+  condition improves (probe consistency 0.31 → 0.40 → 0.48 for none /
+  predicted / true severity).
+
+## Results
+
+Unit-level ranking against observed damage (Spearman ρ, grouped
+cross-validation).
+
+| Ranking source | Milton · 40 segments | Ian · 166 blocks |
+| --- | :---: | :---: |
+| FEMA flood-zone tier | −0.27 | 0.42 |
+| FEMA SFHA share | −0.23 | 0.47 |
+| Hazard forecast features | — | 0.60 |
+| AlphaEarth embedding | 0.75 | 0.82 |
+| **AlphaEarth + context + hazard** | **0.77** | **0.83** |
+| All pre-event sources incl. street view | **0.79** | — |
+
+<table>
+  <tr>
+    <td width="50%"><img src="paper/figures/abstract2027_v3/fig6_unit_maps.png" alt="Observed, model, and FEMA maps for Milton and Ian"></td>
+    <td width="50%"><img src="paper/figures/manuscript_v7/fig3_importance.png" alt="Source importance and damage-type anticipatability"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Risk maps.</b> Observed damage, pre-event model, and FEMA flood zones for Milton street segments (top) and Ian blocks (bottom).</sub></td>
+    <td><sub><b>What each source sees.</b> Permutation importance of the four pre-event families and anticipatability by damage type.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="paper/figures/manuscript_v7/fig5_generation.png" alt="Severity-conditioned generated post-storm scenes"></td>
+    <td><img src="paper/figures/manuscript_v7/fig7_fema.png" alt="FEMA flood zones versus observed damage"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Stage B.</b> Pre-disaster view, generated scenario conditioned on predicted severity, and the observed post-storm view.</sub></td>
+    <td><sub><b>FEMA benchmark.</b> Observed severity by flood zone and ranking agreement, model vs flood map, on both hurricanes.</sub></td>
+  </tr>
+</table>
+
+Per-run notes, full tables, and the FEMA benchmark are in
+[`docs/results/`](docs/results/README.md).
+
+## Quick start
+
+```bash
+pip install -e ".[dev]" && pytest
+prepstreet validate --data-root <Bi-temporal_hurricane>              # image inventory (imagery stays local)
+prepstreet build-hazard-features --locations-csv data/reference/bi_temporal_hurricane/Location.csv --out data/reference/modeling_features
+prepstreet alphaearth-prepare --locations-csv data/reference/bi_temporal_hurricane/Location.csv --year 2023 --ee-project <gee-project> \
+    --out data/reference/spatial_context/sample_alphaearth_embeddings.csv
+prepstreet run-experiments-v2 --help                                 # Stage A, all feature sets, grouped CV, oracle
+python scripts/fema_benchmark/fema_milton.py && python scripts/fema_benchmark/fema_ian.py   # Stage C benchmark
+python scripts/make_fig6_abstract2027_v3.py                               # figures
+```
+
+Tracked reference data (labels, NHC products, context, embeddings, FEMA
+tables) live under `data/reference/`; raw imagery does not. See
+[`DATASET.md`](DATASET.md) and [`docs/repository_guide.md`](docs/repository_guide.md).
 
 ```text
-C:/Users/yyang295/Desktop/disaster-dataset-Yifan-all/Bi-temporal_hurricane
+src/prepstreet/       package: inventory, NHC / AlphaEarth / context features, experiments, generation
+scripts/              figures, FEMA benchmark, Ian replication, manuscript builders
+data/reference/       tracked non-image data
+paper/                2027 abstract (canonical storyline), manuscript sources, built reports
+docs/                 design notes, research logs, results/
 ```
 
-Observed local inventory:
+## Citation
 
-| Item | Count |
-| --- | ---: |
-| Bi-temporal samples | 2,556 |
-| PNG images | 5,112 |
-| Metadata rows in `Location.csv` | 2,556 |
-| `folder_0` samples | 657 |
-| `folder_1` samples | 1,196 |
-| `folder_2` samples | 703 |
-
-The raw imagery is not committed to git. Keep it outside the repository, or place/symlink it under `data/raw/` locally. Use the CLI to generate reproducible manifests and validation reports.
-
-Non-image reference data is committed under [data/reference](data/reference/README.md), including `Location.csv`, LLM/human annotation text, the Horseshoe Beach boundary shapefile, NHC Milton hazard products, OSM spatial context, Census/ACS tract context, spatial train/val/test splits, and street-segment risk aggregates.
-
-Label policy: use `human_damage_perception` as the canonical severity target. The incorrect upstream severity field has been removed from the committed metadata and derived tables; generated modeling tables use `target_human_damage_perception`.
-
-## Hurricane Forecast Data
-
-NHC Milton 2024 GIS products are managed separately from the image dataset:
-
-```powershell
-prepstreet nhc-prepare `
-  --storm-id AL142024 `
-  --year 2024 `
-  --raw-dir data/external/nhc/AL142024 `
-  --processed-dir data/processed/nhc/AL142024 `
-  --metadata-out metadata/nhc_al142024_profile.json
+```bibtex
+@misc{yang2026prepstreet,
+  title  = {Seeing Hurricane Damage Before It Happens: Multimodal GeoAI for
+            Street-Level Prediction and Visualization},
+  author = {Yang, Yifan and Zou, Lei and Cai, Heng and Klein, Andrew},
+  year   = {2026},
+  note   = {Manuscript in preparation. Code: https://github.com/rayford295/PrepStreet}
+}
 ```
 
-This downloads official NHC best-track, 5-day forecast track/cone, and forecast wind-radii zip files, then exports shapefile layers to CSV and GeoJSON. A committed copy of the non-image NHC data is kept under `data/reference/nhc/AL142024`; local rebuild outputs under `data/external` and `data/processed` remain ignored.
-
-The expanded modeling context is also reproducible:
-
-```powershell
-prepstreet nhc-extended-prepare `
-  --storm-id AL142024 `
-  --year 2024 `
-  --out data/reference/nhc/AL142024/extended `
-  --metadata-out metadata/nhc_al142024_extended_profile.json
-
-prepstreet build-spatial-context `
-  --locations-csv data/reference/bi_temporal_hurricane/Location.csv `
-  --out data/reference/spatial_context `
-  --metadata-out metadata/spatial_context_profile.json
-
-prepstreet build-environmental-context `
-  --locations-csv data/reference/bi_temporal_hurricane/Location.csv `
-  --out data/reference/spatial_context `
-  --metadata-out metadata/environmental_context_profile.json
-
-prepstreet audit-labels `
-  --locations-csv data/reference/bi_temporal_hurricane/Location.csv `
-  --annotations-xlsx data/reference/annotations/llm_human_damage_annotations.xlsx `
-  --out data/reference/label_audit `
-  --metadata-out metadata/label_audit_profile.json
-
-prepstreet build-hazard-features `
-  --locations-csv data/reference/bi_temporal_hurricane/Location.csv `
-  --out data/reference/modeling_features `
-  --metadata-out metadata/sample_hazard_features_profile.json
-```
-
-This adds NHC wind-speed probabilities, tropical-storm-force wind arrival GRIB2 files, storm-surge inundation GeoTIFF zip metadata, parsed peak-surge forecast ranges, OSM buildings/roads/water, NSI building inventory, USGS elevation, NLCD land-cover context, Census/ACS tract context, spatial splits, street-segment risk tables, label audits, and sample-level hazard/environmental modeling features.
-
-## AlphaEarth Overhead Embeddings
-
-AlphaEarth Foundations embeddings (DeepMind / Google Earth Engine,
-`GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL`, 64-d at 10 m resolution) provide the
-per-sample overhead context that advisory-scale hazard products cannot.
-Extraction defaults to the **2023** annual embedding — the 2024 composite
-integrates post-Milton scenes and is blocked by a leakage guard. Requires a
-one-time `earthengine authenticate`:
-
-```powershell
-prepstreet alphaearth-prepare `
-  --locations-csv data/reference/bi_temporal_hurricane/Location.csv `
-  --out data/reference/spatial_context/sample_alphaearth_embeddings.csv `
-  --year 2023 --ee-project <your-gee-project> `
-  --metadata-out metadata/alphaearth_profile.json
-```
-
-When the output CSV exists, `run-experiments-v2` automatically adds three
-feature sets (`alphaearth_overhead`, `image_deep_alphaearth`,
-`image_deep_env_hazard_alphaearth`). Design, leakage rule, and reading guide:
-[docs/alphaearth_integration.md](docs/alphaearth_integration.md).
-
-## Quick Start
-
-```powershell
-cd "C:\Users\yyang295\Documents\New project\PrepStreet"
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-```
-
-Create a dataset profile:
-
-```powershell
-prepstreet profile `
-  --data-root "C:\Users\yyang295\Desktop\disaster-dataset-Yifan-all\Bi-temporal_hurricane" `
-  --out metadata/dataset_profile.json
-```
-
-Build a training-ready manifest:
-
-```powershell
-prepstreet build-manifest `
-  --data-root "C:\Users\yyang295\Desktop\disaster-dataset-Yifan-all\Bi-temporal_hurricane" `
-  --out metadata/manifest.csv
-```
-
-Validate the local dataset:
-
-```powershell
-prepstreet validate `
-  --data-root "C:\Users\yyang295\Desktop\disaster-dataset-Yifan-all\Bi-temporal_hurricane" `
-  --out metadata/validation_report.json
-```
-
-Create a small visual QA contact sheet:
-
-```powershell
-prepstreet sample-grid `
-  --data-root "C:\Users\yyang295\Desktop\disaster-dataset-Yifan-all\Bi-temporal_hurricane" `
-  --out outputs/sample_grid.jpg `
-  --samples-per-label 3
-```
-
-## Repository Layout
-
-```text
-PrepStreet/
-  configs/                 # Dataset configuration templates
-  data/                    # Local-only data landing area, ignored by git
-  data/reference/          # Tracked non-image reference and derived context data
-  docs/                    # Project management and modeling notes
-  metadata/                # Small tracked profiles; generated manifests ignored
-  scripts/                 # Thin command wrappers
-  src/prepstreet/          # Reusable dataset management package
-  tests/                   # Unit tests for dataset inventory logic
-  DATASET.md               # Dataset card and data dictionary
-  README.md                # Project overview and daily commands
-```
-
-## Main Workflows
-
-1. Update `configs/dataset.example.yaml` when a new dataset copy or disaster case is added.
-2. Run `prepstreet validate` before training or sharing derived metadata.
-3. Generate `metadata/manifest.csv` for experiments instead of hard-coding image paths.
-4. Store experiment outputs under `outputs/`, `runs/`, or `checkpoints/`; these are ignored by git.
-5. Promote stable findings into `docs/` and small summary files under `metadata/`.
-
-## Research Direction
-
-The project is organized around three tasks:
-
-1. Damage severity prediction from pre-disaster imagery and hazard/spatial features.
-2. Fine-grained semantic damage prediction, including trees, debris/trash, building damage, water/flooding, access disruption, and infrastructure impacts.
-3. Preparedness-oriented damage scenario generation and street-segment risk mapping.
-
-See [DATASET.md](DATASET.md) for the dataset card and [docs/modeling_plan.md](docs/modeling_plan.md) for the initial modeling roadmap.
-Experiment summaries are tracked under [docs/results](docs/results/README.md).
-
+The Milton street-view dataset and labels are from
+[Yang et al. (2025)](https://doi.org/10.1016/j.compenvurbsys.2025.102335),
+*Computers, Environment and Urban Systems*; the Ian samples from the CVIAN
+dataset (Li et al., 2025, *ISPRS J. Photogramm.*).

@@ -41,6 +41,7 @@ SEV_COLOR = {"mild": "#86b6ef", "Moderate": "#2a78d6", "Severe": "#104281"}  # b
 BLUE_SEQ = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]  # 100->700
 AQUA_SEQ = ["#d7f2e7", "#a8e2cb", "#6cc9a4", "#1baf7a", "#128a5f", "#0c5e42"]
 LADDER = ["#86b6ef", "#3987e5", "#1c5cab", "#0d366b"]  # ordinal blue 250/400/550/700
+LADDER5 = ["#86b6ef", "#6da7ec", "#3987e5", "#1c5cab", "#0d366b"]  # ordinal blue, five rungs
 CMAP_BLUE = LinearSegmentedColormap.from_list("seq_blue", BLUE_SEQ)
 CMAP_AQUA = LinearSegmentedColormap.from_list("seq_aqua", AQUA_SEQ)
 
@@ -261,14 +262,15 @@ def fig3_qualitative():
 def fig4_error_ladder():
     stages = [
         ("Unconditioned\ngeneration", 0.3133),
-        ("Predicted-severity\n(deployable)", 0.3658),
+        ("Predicted\n(street view)", 0.3658),
+        ("Predicted\n(AlphaEarth 10 m)", 0.3961),
         ("GT-severity\n(conditioning ceiling)", 0.4830),
         ("Real post image\n(probe ceiling)", 0.6457),
     ]
-    fig, ax = plt.subplots(figsize=(5.4, 3.4))
+    fig, ax = plt.subplots(figsize=(6.2, 3.4))
     xs = np.arange(len(stages))
     vals = [v for _, v in stages]
-    bars = ax.bar(xs, vals, width=0.58, color=LADDER, zorder=3)
+    bars = ax.bar(xs, vals, width=0.58, color=LADDER5, zorder=3)
     for b, v in zip(bars, vals):
         ax.text(b.get_x() + b.get_width() / 2, v + 0.012, f"{v:.3f}", ha="center", fontsize=8.5,
                 color=INK, fontweight="bold")
@@ -280,9 +282,9 @@ def fig4_error_ladder():
                     arrowprops=dict(arrowstyle="<->", color=INK2, lw=0.9))
         ax.text((i + j) / 2, y + 0.013, text, ha="center", fontsize=7.3, color=INK2)
 
-    bracket(0, 2, 0.615, "conditioning channel  +0.17")
-    bracket(1, 2, 0.545, "severity-predictor gap")
-    bracket(2, 3, 0.725, "conditioning headroom")
+    bracket(0, 3, 0.615, "conditioning channel  +0.17")
+    bracket(1, 2, 0.545, "predictor transfer  +2.9 cls → +3.0 gen")
+    bracket(3, 4, 0.725, "conditioning headroom")
 
     ax.set_ylim(0, 0.80)
     ax.set_xticks(xs, [s for s, _ in stages], fontsize=7.6)
@@ -292,6 +294,39 @@ def fig4_error_ladder():
     despine(ax, keep=("bottom",))
     ax.tick_params(left=False)
     save(fig, "fig4_error_ladder")
+
+
+# ---------------------------------------------------------------- Fig 8: cross-event recovery
+def fig8_crossevent():
+    events = [
+        ("Hurricane Milton\n(2024, in-domain CV)", 0.5972, 0.6457, "92.5%"),
+        ("Hurricane Ian\n(2022, external)", 0.5687, 0.6500, "87.5%"),
+        ("Eaton Fire\n(2025, exploratory)", 0.4825, 0.6856, "70.4%"),
+    ]
+    fig, ax = plt.subplots(figsize=(5.8, 3.3))
+    xs = np.arange(len(events))
+    width = 0.36
+    pre = ax.bar(xs - width / 2, [e[1] for e in events], width, color="#3987e5", zorder=3,
+                 label="Pre-event AlphaEarth (10 m)")
+    post = ax.bar(xs + width / 2, [e[2] for e in events], width, color="#0d366b", zorder=3,
+                  label="Post-disaster image baseline")
+    for bar, event in zip(pre, events):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.014, f"{event[1]:.3f}",
+                ha="center", fontsize=8, color=INK, fontweight="bold")
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() / 2, event[3],
+                ha="center", fontsize=8.5, color="white", fontweight="bold")
+    for bar, event in zip(post, events):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.014, f"{event[2]:.3f}",
+                ha="center", fontsize=8, color=INK, fontweight="bold")
+    ax.set_ylim(0, 0.80)
+    ax.set_xticks(xs, [e[0] for e in events], fontsize=8)
+    ax.set_ylabel("Severity macro-F1")
+    ax.set_title("Pre-event AlphaEarth recovery of the post-disaster baseline")
+    ax.legend(frameon=False, fontsize=8, loc="upper left")
+    ax.yaxis.grid(True, color=GRID, lw=0.7, zorder=0)
+    despine(ax, keep=("bottom",))
+    ax.tick_params(left=False)
+    save(fig, "fig8_crossevent")
 
 
 # ---------------------------------------------------------------- Fig 5: segment maps
@@ -440,6 +475,7 @@ if __name__ == "__main__":
     fig2_study_area()
     fig3_qualitative()
     fig4_error_ladder()
+    fig8_crossevent()
     fig5_segment_maps()
     fig6_controllability()
     fig7_importance_semantics()
