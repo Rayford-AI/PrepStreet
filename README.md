@@ -8,7 +8,7 @@
 *Multimodal GeoAI for street-level prediction and visualization*
 
 [![Abstract](https://img.shields.io/badge/extended%20abstract-2026--10--13-2c6fb7)](paper/abstract2027/2026-10-13_extended_abstract_final.pdf)
-[![Manuscript](https://img.shields.io/badge/manuscript-1st%20draft%20%C2%B7%202026--10--16-b31b1b)](paper/reports/2026-10-16_manuscript_1st_draft.pdf)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.00626-b31b1b)](https://arxiv.org/abs/2612.00626)
 [![Demo](https://img.shields.io/badge/demo-project%20page-500000)](https://rayford295.github.io/PrepStreet/)
 [![Results](https://img.shields.io/badge/results-run%20log-168a58)](docs/results/README.md)
 
@@ -16,9 +16,10 @@
 
 </div>
 
-> Extended abstract (2026-10-13). Full manuscript: first complete draft
-> (2026-10-16), Yifan Yang, Lei Zou, Heng Cai, and Andrew Klein,
-> Department of Geography, Texas A&M University.
+> **Paper:** [arXiv:2612.00626](https://arxiv.org/abs/2612.00626) (cs.CV, 2026-12-01).
+> Local copies: [PDF](paper/arxiv/main.pdf), [LaTeX source](paper/arxiv/), and
+> [Word version](paper/reports/2026-11-30_manuscript_revision3.docx); extended abstract (2026-10-13).
+> Yifan Yang and Lei Zou, Department of Geography, Texas A&M University.
 
 Street-view damage assessment is retrospective: it needs the post-disaster
 photo. PrepStreet asks how much of that damage is already legible **before
@@ -28,6 +29,12 @@ framework **(A) predicts** street-level severity, **(B) generates** a
 severity-conditioned post-storm image of the same street, and **(C)
 integrates** both into risk maps and inspection rankings, benchmarked against
 FEMA flood zones.
+
+> **Data note.** The Horseshoe Beach panoramas date from 2023-08-29 and
+> 2024-10-17 (one week after Milton). The town was also struck by Idalia
+> (2023-08-30) and Helene (2024-09-26), so "Milton" names the post-event
+> observation and does not assign cause. NOAA aerial imagery from 2023-08-31
+> and 2024-10-02 (`scripts/noaa_aerial_mosaic.py`) can separate the storms.
 
 ## Research questions
 
@@ -50,13 +57,20 @@ leakage-audited and grouped by segment or block.
   complementary (embedding for fallen trees and structural damage, street view
   for power lines).
 - **Learned rankings beat flood maps at the street scale.** Segment ranking
-  reaches Spearman ρ = 0.79 on Milton while FEMA zones rank damage in
-  reverse (ρ = −0.27); on Ian, blocks rank at ρ = 0.83 against 0.47 for
+  reaches Spearman ρ = 0.79 on Milton while FEMA zones show no positive
+  association with damage (ρ = −0.27, 95% CI −0.57 to 0.06); on Ian, blocks rank at ρ = 0.83 against 0.47 for
   flood zones. Adding FEMA zones as features changes macro-F1 by < 0.01.
 - **Flood maps behave like forecasts**: a scale-dependent global condition,
   uninformative or inverted within one town (Horseshoe Beach is 99.8% inside
   the SFHA and the VE zone was *less* damaged than AE), weakly positive across
   a county.
+- **Rankings transfer across hurricanes; class labels do not.** A model
+  trained only on Ian ranks Milton's segments at ρ = 0.70–0.72 by its
+  continuous score, while its class assignments do not transfer. Within one event,
+  coordinates alone rank units at ρ ≈ 0.8; when whole units are held out by
+  region with a 60-m buffer they fall to 0.14–0.46 while the embedding keeps
+  0.61–0.64
+  ([robustness notes](docs/results/robustness_spatial_crossevent.md)).
 - **Generated scenarios keep the depicted street** (LPIPS 0.37–0.39, SSIM
   0.46–0.47) and grow more faithful to observed damage as the severity
   condition improves (probe consistency 0.31 → 0.40 → 0.48 for none /
@@ -108,6 +122,7 @@ prepstreet alphaearth-prepare --locations-csv data/reference/bi_temporal_hurrica
     --out data/reference/spatial_context/sample_alphaearth_embeddings.csv
 prepstreet run-experiments-v2 --help                                 # Stage A, all feature sets, grouped CV, oracle
 python scripts/fema_benchmark/fema_milton.py && python scripts/fema_benchmark/fema_ian.py   # Stage C benchmark
+python scripts/robustness_strict_spatial.py                               # robustness (Table 8)
 python scripts/make_fig6_abstract2027_v3.py                               # figures
 ```
 
@@ -119,7 +134,7 @@ tables) live under `data/reference/`; raw imagery does not. See
 src/prepstreet/       package: inventory, NHC / AlphaEarth / context features, experiments, generation
 scripts/              figures, FEMA benchmark, Ian replication, manuscript builders
 data/reference/       tracked non-image data
-paper/                2027 abstract (canonical storyline), manuscript sources, built reports
+paper/                2027 abstract, arXiv LaTeX source (paper/arxiv), built reports
 docs/                 design notes, research logs, results/
 ```
 
@@ -127,11 +142,15 @@ docs/                 design notes, research logs, results/
 
 ```bibtex
 @misc{yang2026prepstreet,
-  title  = {Seeing Hurricane Damage Before It Happens: Multimodal GeoAI for
-            Street-Level Prediction and Visualization},
-  author = {Yang, Yifan and Zou, Lei and Cai, Heng and Klein, Andrew},
-  year   = {2026},
-  note   = {Manuscript in preparation. Code: https://github.com/rayford295/PrepStreet}
+  title         = {Seeing Hurricane Damage Before It Happens: Multimodal GeoAI for
+                   Street-Level Prediction and Visualization},
+  author        = {Yang, Yifan and Zou, Lei},
+  year          = {2026},
+  eprint        = {2612.00626},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi           = {10.48550/arXiv.2612.00626},
+  url           = {https://arxiv.org/abs/2612.00626}
 }
 ```
 
