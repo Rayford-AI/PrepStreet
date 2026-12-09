@@ -16,7 +16,7 @@ Command:
 
 ```powershell
 prepstreet run-baselines `
-  --data-root "C:\Users\yyang295\Desktop\disaster-dataset-Yifan-all\Bi-temporal_hurricane" `
+  --data-root "disaster-dataset-Yifan-all\Bi-temporal_hurricane" `
   --out outputs\experiments\baseline_initial_full `
   --image-feature-cache outputs\features\pre_image_handcrafted_features.csv
 ```

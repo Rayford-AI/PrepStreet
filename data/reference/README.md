@@ -58,7 +58,7 @@ data/reference/
 Raw street-view PNG files are intentionally not included. They remain in the local dataset root:
 
 ```text
-C:/Users/yyang295/Desktop/disaster-dataset-Yifan-all/Bi-temporal_hurricane
+disaster-dataset-Yifan-all/Bi-temporal_hurricane
 ```
 
 ## Annotation Data

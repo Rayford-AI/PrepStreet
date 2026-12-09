@@ -340,7 +340,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     site_demo.add_argument(
         "--data-root",
-        default="C:/Users/yyang295/Desktop/disaster-dataset-Yifan-all/Bi-temporal_hurricane",
+        default="disaster-dataset-Yifan-all/Bi-temporal_hurricane",
     )
     site_demo.add_argument("--out", default="outputs/site_demo")
     site_demo.add_argument(

@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "paper" / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
-DATA_ROOT = Path("C:/Users/yyang295/Desktop/disaster-dataset-Yifan-all/Bi-temporal_hurricane")
+DATA_ROOT = Path("disaster-dataset-Yifan-all/Bi-temporal_hurricane")
 
 # ---- palette (validated reference instance) ----
 INK = "#0b0b0b"

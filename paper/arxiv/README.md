@@ -1,7 +1,9 @@
-# arXiv Source (2026-11-30)
+# arXiv Source (2026-12-09)
 
 Single-column LaTeX source of the manuscript in the Elsevier `elsarticle`
-preprint format. The text matches `paper/reports/2026-11-30_manuscript_revision3.docx`.
+preprint format. The text matches `paper/manuscript/PrepStreet_manuscript_2026-12-09.docx`
+and is the replacement (v2) for arXiv:2612.00626. Version 1 on arXiv carries the
+text of 2026-11-30 and two authors; this version adds Hao Tian as third author.
 
 - `main.tex`: full source; the APA reference list is written in the file as a
   `thebibliography` block, so no `.bib` or `.bbl` is needed.
